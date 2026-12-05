@@ -3,12 +3,12 @@ import json
 import os
 import re
 import shlex
-import signal
 import subprocess
 from pathlib import Path
 from string import Template
 
 from autopilot import candidate
+from autopilot.compat import VENV_PYTHON, kill_tree, new_group_kwargs, with_path
 from autopilot.paths import TINYTEX_BIN
 from autopilot.pdfcheck import upload_problems
 
@@ -25,7 +25,7 @@ DRAFT_READS = [
 ]
 # The draft stage's only shell access: one wrapper that validates its two arguments and runs TeX without shell escape
 # inside a sandbox (autopilot/tools/compile_tex.py). Must match prompts/draft.md exactly.
-COMPILE_CMD = "autopilot/.venv/bin/python -I autopilot/tools/compile_tex.py"   # -I: no PYTHON* env, no cwd on sys.path
+COMPILE_CMD = f"{VENV_PYTHON} -I autopilot/tools/compile_tex.py"   # -I: no PYTHON* env, no cwd on sys.path
 # Always passed as --disallowedTools. Deny beats allow, so none of these may cover the repo itself
 # (a blanket Read(~/**) would deny the in-repo reads too; reads outside the repo are already refused
 # headless because nothing allows them, verified live).
@@ -128,7 +128,7 @@ def run_stage(settings, name: str, vars: dict, tools: list, output_path: Path, t
                          STAGE_EFFORT.get(name, DEFAULT_EFFORT), STAGE_MODEL.get(name, MODEL))
     except (OSError, KeyError, ValueError, UnicodeError) as e:
         raise StageError(f"{name}: cannot prepare stage: {e!r}") from e
-    env = {**os.environ, "PATH": f"{TINYTEX_BIN}:/opt/homebrew/bin:{os.environ.get('PATH', '')}"}
+    env = with_path(dict(os.environ), TINYTEX_BIN, "/opt/homebrew/bin")
     glm = _glm_backend() if name in GLM_STAGES else None
     if glm:
         try:
@@ -191,16 +191,13 @@ def _glm_env(env: dict, glm) -> dict:
 def _run_once(name, cmd, env, settings, output_path, sidecar, timeout, validate) -> dict:
     try:
         proc = subprocess.Popen(cmd, cwd=settings.root, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                text=True, env=env, start_new_session=True)
+                                text=True, env=env, **new_group_kwargs())
     except OSError as e:
         raise StageError(f"{name}: cannot start claude: {e!r}") from e
     try:
         stdout, stderr = proc.communicate(timeout=timeout)
     except subprocess.TimeoutExpired as e:
-        try:
-            os.killpg(proc.pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
+        kill_tree(proc.pid)
         try:
             stdout, stderr = proc.communicate(timeout=10)
         except Exception:

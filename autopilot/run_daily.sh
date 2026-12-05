@@ -37,7 +37,7 @@ if [[ $busy == 0 && "${AUTOPILOT_SEARCH_ONLY:-0}" != 1 && "$*" != *--dry-run* &&
     # a file: start it as an empty list. An earlier pass's results are archived, already recorded.
     [[ -s "$RESULTS" ]] && mv "$RESULTS" "${RESULTS:r}-$(date +%H%M%S).json"
     print -r -- "[]" > "$RESULTS"
-    PROMPT=$(sed -e "s|\$queue_path|$QUEUE|g" -e "s|\$results_path|$RESULTS|g" autopilot/prompts/chrome.md)
+    PROMPT=$(sed -e "s|\$queue_path|$QUEUE|g" -e "s|\$results_path|$RESULTS|g" -e "s|\$python|autopilot/.venv/bin/python|g" autopilot/prompts/chrome.md)
     echo "=== $(date) chrome stage: $(grep -c '"company"' "$QUEUE") jobs" >>"$LOG"
     caffeinate -i claude -p --chrome --model sonnet "$PROMPT" \
       --allowedTools "mcp__claude-in-chrome__*" "Read" "Edit(/${RESULTS})" \

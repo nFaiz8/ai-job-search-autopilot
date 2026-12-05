@@ -93,7 +93,7 @@ class CompileTex(unittest.TestCase):
         profile = cmd[2]
         self.assertIn("(deny network*)", profile)
         self.assertIn('(deny file-read* (subpath "/Users")', profile)
-        self.assertIn(f'(subpath "{(r.root / "cv").resolve()}")', profile)
+        self.assertIn(f'(subpath {compile_tex._q((r.root / "cv").resolve())})', profile)
         self.assertEqual(cmd[3], "/tinytex/pdflatex")
         for flag in ("-no-shell-escape", "-interaction=nonstopmode", "-halt-on-error"):
             self.assertIn(flag, cmd)
@@ -109,13 +109,13 @@ class CompileTex(unittest.TestCase):
         run = FakeRun()
         compile_tex.main(["cv", SLUG], root=r.root, run=run)
         verify, layout = run.calls[1][0], run.calls[2][0]
-        self.assertTrue(verify[1].endswith("tools/verify_pdf.py"))
+        self.assertTrue(Path(verify[1]).as_posix().endswith("tools/verify_pdf.py"))
         self.assertEqual(verify[2], f"cv/main_{SLUG}.pdf")
         self.assertEqual(verify[verify.index("--pages") + 1], "1")
         self.assertIn("--ascii-dates", verify)
         self.assertEqual(verify[verify.index("--contains") + 1], "alex.rivera@example.com")
         self.assertEqual(verify[verify.index("--dump-text") + 1], f"autopilot/runs/2026-10-14/{SLUG}/cv.txt")
-        self.assertTrue(layout[1].endswith("tools/verify_layout.py"))
+        self.assertTrue(Path(layout[1]).as_posix().endswith("tools/verify_layout.py"))
         self.assertEqual(layout[2:], [f"cv/main_{SLUG}.pdf"])
 
     def test_cover_uses_stock_xelatex_and_one_page(self):
@@ -179,7 +179,7 @@ class CompileTex(unittest.TestCase):
 
     def test_no_sandbox_means_no_compile(self):
         run = FakeRun()
-        with mock.patch.object(compile_tex, "SANDBOX_EXEC", "/nonexistent/sandbox-exec"):
+        with mock.patch.object(compile_tex, "SANDBOX_EXEC", "/nonexistent/sandbox-exec"),                 mock.patch.object(compile_tex.shutil, "which", return_value=None):
             self.assertEqual(compile_tex.main(["cv", SLUG], root=Root().root, run=run), 2)
         self.assertEqual(run.calls, [])
 
@@ -193,3 +193,46 @@ class CompileTex(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DockerSandbox(unittest.TestCase):
+    """Hosts without sandbox-exec (Windows, Linux) run TeX in a container, or not at all."""
+
+    def setUp(self):
+        p = mock.patch.object(compile_tex, "SANDBOX_EXEC", "/nonexistent/sandbox-exec")
+        p.start()
+        self.addCleanup(p.stop)
+        quiet = contextlib.ExitStack()
+        quiet.enter_context(contextlib.redirect_stdout(io.StringIO()))
+        self.err = quiet.enter_context(contextlib.redirect_stderr(io.StringIO()))
+        self.addCleanup(quiet.close)
+
+    def test_runs_the_engine_in_an_offline_container_that_sees_only_the_document_folder(self):
+        r = Root()
+        calls = []
+
+        def run(cmd, **kw):
+            calls.append(cmd)
+            if cmd[1] == "run":
+                out = next(m.split("source=", 1)[1].split(",target=/out")[0] for m in cmd if m.endswith("target=/out"))
+                (Path(out) / f"main_{SLUG}.log").write_text("ok")
+                (Path(out) / f"main_{SLUG}.pdf").write_bytes(b"%PDF-1.4")
+            return mock.Mock(returncode=0, stdout="Verified (pages: 1)")
+
+        with mock.patch.object(compile_tex.shutil, "which", return_value="docker"):
+            self.assertEqual(compile_tex.main(["cv", SLUG], root=r.root, run=run), 0)
+        cmd = calls[0]
+        self.assertEqual(cmd[:2], ["docker", "run"])
+        self.assertEqual(cmd[cmd.index("--network") + 1], "none")
+        for flag in ("--read-only", "-no-shell-escape", "-halt-on-error"):
+            self.assertIn(flag, cmd)
+        binds = [m for m in cmd if m.startswith("type=bind")]
+        self.assertEqual(binds[0], f"type=bind,source={(r.root / 'cv').resolve()},target=/doc,readonly")
+        self.assertEqual(len(binds), 2)                     # the document folder and the private output directory
+        self.assertEqual(cmd[cmd.index("-w") + 1:cmd.index("-w") + 4], ["/doc", compile_tex.TEX_IMAGE, "pdflatex"])
+        self.assertEqual(cmd[-1], f"main_{SLUG}.tex")
+        self.assertEqual((r.root / "cv" / f"main_{SLUG}.pdf").read_bytes(), b"%PDF-1.4")
+
+    def test_install_ps1_pulls_the_same_image(self):
+        text = (Path(compile_tex.ROOT) / "autopilot" / "install.ps1").read_text(encoding="utf-8")
+        self.assertIn(f"'{compile_tex.TEX_IMAGE}'", text)

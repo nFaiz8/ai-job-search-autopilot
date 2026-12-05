@@ -9,6 +9,7 @@ import re
 from datetime import datetime
 from pathlib import Path
 
+from autopilot import compat
 from autopilot.ats import posting_id
 
 _KEY = re.compile(r"[A-Za-z0-9._-]+")
@@ -30,11 +31,7 @@ class Markers:
         return path
 
     def _fsync_dir(self) -> None:
-        fd = os.open(self.dir, os.O_RDONLY)
-        try:
-            os.fsync(fd)
-        finally:
-            os.close(fd)
+        compat.fsync_dir(self.dir)
 
     def _create(self, path: Path, body: str) -> None:
         with open(path, "x") as f:

@@ -69,7 +69,7 @@ def job_dir(deps, cand) -> Path:
 
 
 def _rel(deps, p: Path) -> str:
-    return str(Path(p).relative_to(deps.settings.root))
+    return Path(p).relative_to(deps.settings.root).as_posix()
 
 
 def _browser_text(deps):
@@ -145,7 +145,7 @@ def _finish_draft(deps, slug: str, out: dict, d: Path, cover: bool = True) -> di
                 raise StageError(f"draft: compiled PDF missing: {rel}")
             dst.unlink(missing_ok=True)            # never write through a symlink left in submit/
             shutil.copyfile(src, dst)
-            draft[key] = str(dst.relative_to(root))
+            draft[key] = dst.relative_to(root).as_posix()
         (d / "draft.json").write_text(json.dumps(draft, indent=1), encoding="utf-8")
     except OSError as e:
         raise StageError(f"draft: could not stage the PDFs: {type(e).__name__}: {e}") from e
@@ -510,7 +510,7 @@ def process_job(deps, cand, ev) -> Outcome:
     except StageError as e:
         _seen_error(deps, cand)
         return Outcome(status="error", reason=_clip(e), **base)
-    folder = str(Path(draft["cv_pdf"]).parent)
+    folder = Path(draft["cv_pdf"]).parent.as_posix()
     live = not deps.settings.dry_run          # a dry run must leave no tracker row or seen entry past drafting
 
     def record(status, note):

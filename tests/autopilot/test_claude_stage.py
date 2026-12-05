@@ -14,7 +14,7 @@ from string import Template
 from autopilot.claude_stage import (COMPILE_CMD, DENY_TOOLS, READ_SCOPED, StageError, _build_cmd, answer_tools,
                                     check_answers, check_draft, compiled_pdfs, check_draft_stage, check_evaluation, draft_tools,
                                     evaluate_tools, run_stage)
-from tests.autopilot.helpers import make_root
+from tests.autopilot.helpers import alive, make_root
 
 FAKE = Path(__file__).resolve().parent / "fake_claude.py"
 DAY, SLUG = date(2026, 10, 14), "acme_ee_intern"
@@ -106,13 +106,10 @@ class RunStage(unittest.TestCase):
             os.environ.pop("FAKE_CLAUDE_PIDFILE")
         gc = int(pidfile.read_text())
         for _ in range(20):
-            try:
-                os.kill(gc, 0)
-            except ProcessLookupError:
+            if not alive(gc):
                 break
             time.sleep(0.1)
-        with self.assertRaises(ProcessLookupError):
-            os.kill(gc, 0)
+        self.assertFalse(alive(gc))
 
     def test_setup_failures_raise_stage_error(self):
         os.environ["FAKE_CLAUDE_MODE"] = "ok"

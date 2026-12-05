@@ -7,7 +7,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from autopilot import paths
+from autopilot import compat, paths
 
 
 @dataclass
@@ -108,17 +108,38 @@ def write_digest(path: Path, day: date, outcomes, stats: dict, notes: list) -> s
     return md
 
 
+# Windows toast through Windows PowerShell's registered app id. Title and message arrive in environment variables and
+# are XML-escaped inside the script, never spliced into it.
+_WIN_TOAST = r"""
+$ErrorActionPreference = 'Stop'
+[void][Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime]
+[void][Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom, ContentType = WindowsRuntime]
+$t = [Security.SecurityElement]::Escape($env:AUTOPILOT_NOTIFY_TITLE)
+$m = [Security.SecurityElement]::Escape($env:AUTOPILOT_NOTIFY_MESSAGE)
+$x = New-Object Windows.Data.Xml.Dom.XmlDocument
+$x.LoadXml("<toast><visual><binding template='ToastGeneric'><text>$t</text><text>$m</text></binding></visual></toast>")
+$app = '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\WindowsPowerShell\v1.0\powershell.exe'
+[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($app).Show([Windows.UI.Notifications.ToastNotification]::new($x))
+"""
+
+
 def notify(title: str, message: str, run=subprocess.run) -> None:
-    """Show a macOS notification. Title and message are passed as argv, never spliced into the AppleScript."""
-    argv = [
-        "osascript",
-        "-e", "on run argv",
-        "-e", "display notification (item 2 of argv) with title (item 1 of argv)",
-        "-e", "end run",
-        title,
-        message,
-    ]
+    """Show a desktop notification. Title and message are passed as argv (macOS) or environment variables
+    (Windows), never spliced into the script."""
+    kwargs = {}
+    if compat.IS_WINDOWS:
+        argv = ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", _WIN_TOAST]
+        kwargs["env"] = {**os.environ, "AUTOPILOT_NOTIFY_TITLE": title, "AUTOPILOT_NOTIFY_MESSAGE": message}
+    else:
+        argv = [
+            "osascript",
+            "-e", "on run argv",
+            "-e", "display notification (item 2 of argv) with title (item 1 of argv)",
+            "-e", "end run",
+            title,
+            message,
+        ]
     try:
-        run(argv, check=False, timeout=10)
+        run(argv, check=False, timeout=10, **kwargs)
     except Exception:
         pass

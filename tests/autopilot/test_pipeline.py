@@ -947,9 +947,10 @@ class RunMain(unittest.TestCase):
         import subprocess
         import sys
         holder = subprocess.Popen(
-            [sys.executable, "-c", "import fcntl, os, sys, time; fd = os.open(sys.argv[1], os.O_CREAT | os.O_RDWR); "
-             "fcntl.flock(fd, fcntl.LOCK_EX); print('held', flush=True); time.sleep(60)", str(self.s.lock)],
-            stdout=subprocess.PIPE, text=True)
+            [sys.executable, "-c", "import os, sys, time; from autopilot import compat; "
+             "fd = os.open(sys.argv[1], os.O_CREAT | os.O_RDWR); compat.lock(fd); print('held', flush=True); "
+             "time.sleep(60)", str(self.s.lock)],
+            stdout=subprocess.PIPE, text=True, cwd=Path(run.__file__).resolve().parents[1])
         self.addCleanup(holder.kill)
         self.assertEqual(holder.stdout.readline().strip(), "held")
         self.assertIsNone(run._take_lock(self.s))

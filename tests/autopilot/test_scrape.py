@@ -2,6 +2,7 @@ import json
 import os
 import stat
 import subprocess
+import sys
 import tempfile
 import unittest
 from dataclasses import replace
@@ -141,6 +142,7 @@ class DenyListTests(unittest.TestCase):
 
 
 class BunRunnerTests(unittest.TestCase):
+    @unittest.skipIf(sys.platform == "win32", "the fake bun is a shell script")
     def test_returns_output_larger_than_a_pipe_buffer(self):
         tmp = Path(tempfile.mkdtemp())
         fake = tmp / "bun"

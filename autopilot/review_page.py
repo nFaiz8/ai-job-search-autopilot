@@ -21,8 +21,6 @@ environment is read instead: AUTOPILOT_REVIEW_SYNC_KEY, AUTOPILOT_REVIEW_CF_ID, 
 from __future__ import annotations
 
 import contextlib
-import errno
-import fcntl
 import hashlib
 import os
 import json
@@ -33,7 +31,7 @@ import urllib.request
 from datetime import date
 from pathlib import Path
 
-from autopilot import ask_user
+from autopilot import ask_user, compat
 from autopilot.ats import workday_tenant
 from autopilot.chrome_queue import REQUEUED
 from autopilot.ledger import Accounts, Tracker, _status
@@ -228,7 +226,7 @@ def _review_lock():
     """One push/pull at a time: push_now (mid-run) and the sync LaunchAgent both write review-page-state.json."""
     fd = os.open(LOCK, os.O_CREAT | os.O_RDWR, 0o644)
     try:
-        fcntl.flock(fd, fcntl.LOCK_EX)
+        compat.lock(fd)
         yield
     finally:
         os.close(fd)
@@ -237,16 +235,9 @@ def _review_lock():
 @contextlib.contextmanager
 def _run_lock_if_free(settings):
     """True while holding autopilot/.lock (no run in progress), False if a run holds it."""
-    fd = os.open(settings.lock, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o644)
+    fd = compat.open_lock_file(settings.lock)
     try:
-        try:
-            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except OSError as e:
-            if e.errno in (errno.EWOULDBLOCK, errno.EAGAIN):
-                yield False
-                return
-            raise
-        yield True
+        yield compat.try_lock(fd)
     finally:
         os.close(fd)
 

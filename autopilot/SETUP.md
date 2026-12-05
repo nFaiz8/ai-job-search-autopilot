@@ -18,6 +18,18 @@
 5. Schedule: `autopilot/install.sh` (run from `<repo>`, e.g. `~/ai-job-search`; it installs the LaunchAgents `com.autopilot.daily`, `com.autopilot.decisions` and, only if `autopilot/review-page.json` exists, `com.autopilot.review-sync`, filling in this checkout's path from `autopilot/launchd/*.plist.template`), then `sudo pmset repeat wakeorpoweron MTWRFSU 08:55:00`.
    The Mac must be plugged in and logged in (the screen may be locked).
 
+## Windows
+The same pipeline runs on Windows 10/11. What differs from the macOS steps above:
+- Requirements: [PowerShell 7](https://aka.ms/powershell) (`pwsh`), [Docker Desktop](https://www.docker.com/products/docker-desktop/), Python 3.10+, Bun, Chrome with the Claude in Chrome extension, and Poppler's `pdftotext` on `PATH` (`scoop install poppler` or `choco install poppler`). No local TeX install is needed.
+- Python env: `py -3 -m venv autopilot/.venv; autopilot/.venv/Scripts/python -m pip install -r autopilot/requirements.txt; autopilot/.venv/Scripts/python -m playwright install chromium`. Use `autopilot/.venv/Scripts/python` wherever this file says `autopilot/.venv/bin/python`.
+- TeX sandbox: `compile_tex.py` runs TeX in the `texlive/texlive` container with no network, a read-only root, and only the document's folder (read-only) and a private output directory mounted. Docker Desktop must be running at run time; without Docker every compile is refused and the job parks. `AUTOPILOT_TEX_IMAGE` overrides the image.
+- Secrets: `keyring` stores them in Windows Credential Manager under the same item names this file gives for the Keychain.
+- Schedule: from the repo, run `pwsh -File autopilot/install.ps1`. It registers the Task Scheduler tasks `\Autopilot\daily` (09:00, wakes the PC), `\Autopilot\decisions` and, when `review-page.json` exists, `\Autopilot\review-sync`, and pulls the TeX Live image (several GB, once). Waking needs "Allow wake timers" enabled in the power plan. The tasks run only while you are logged in; a locked screen is fine.
+- Manual runs: `pwsh -File autopilot/run_daily.ps1 --dry-run --cap 3`. Pause and hold files work as on macOS (`New-Item autopilot/PAUSE`).
+- Stop the schedule: `Unregister-ScheduledTask -TaskPath '\Autopilot\' -TaskName daily -Confirm:$false` (likewise `decisions`, `review-sync`).
+- macOS only: texting (`AUTOPILOT_ASK_MODE=text`, `text_me.sh`) goes through Messages, and `chrome_accounts.py` drives Chrome through AppleScript. Use the review page for questions.
+- Tests: `$env:PYTHONUTF8 = '1'; autopilot/.venv/Scripts/python -m unittest discover -s tests -t .` (some fixtures are UTF-8 and Python's default encoding on Windows is the ANSI code page).
+
 ## Daily controls
 - Results: macOS notification at the end of each run; full digest at `autopilot/runs/<date>/digest.md`; log at `autopilot/logs/<date>.log`.
 - Pause submitting (everything else still runs): `touch autopilot/PAUSE`. Resume: `rm autopilot/PAUSE`.
