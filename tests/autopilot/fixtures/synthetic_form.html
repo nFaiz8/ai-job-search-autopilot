@@ -1,0 +1,46 @@
+<!doctype html>
+<html><body>
+<form id="app">
+  <label for="first">First Name *</label><input id="first" type="text" maxlength="50">
+  <label for="why">Why us?</label><textarea id="why" aria-required="true"></textarea>
+  <label for="gpa">GPA</label>
+  <select id="gpa" required><option value="">Select</option><option value="1">Below 2.0</option><option value="2">2.0 - 2.5</option></select>
+  <fieldset><legend>Authorized to work?</legend>
+    <label><input type="radio" name="auth" value="y" required> Yes</label>
+    <label><input type="radio" name="auth" value="n" required> No</label>
+  </fieldset>
+  <fieldset><legend>Terms</legend>
+    <label><input type="checkbox" name="terms" value="s"> Summer</label>
+    <label><input type="checkbox" name="terms" value="f"> Fall</label>
+  </fieldset>
+  <label><input type="checkbox" name="consent" required> I agree to the privacy policy</label>
+  <input id="resume" type="file" style="position:absolute;width:1px;height:1px;opacity:0">
+  <input type="hidden" name="token" value="x">
+  <label id="school-label">School</label>
+  <div><input id="school" role="combobox" aria-labelledby="school-label" aria-required="true" autocomplete="off">
+    <ul id="school-list" role="listbox" hidden></ul></div>
+  <x-shadow-field></x-shadow-field>
+  <button type="submit">Submit</button>
+</form>
+<div id="done" hidden>Thank you for applying!</div>
+<script>
+  const SCHOOLS = ['Example Community College', 'State University', 'Other'];
+  const box = document.getElementById('school'), list = document.getElementById('school-list');
+  function render() {
+    list.innerHTML = '';
+    SCHOOLS.filter(s => s.toLowerCase().includes(box.value.toLowerCase())).forEach(s => {
+      const li = document.createElement('li'); li.setAttribute('role', 'option'); li.textContent = s;
+      li.onclick = () => { box.value = s; list.hidden = true; }; list.appendChild(li);
+    });
+    list.hidden = false;
+  }
+  box.addEventListener('click', render); box.addEventListener('input', render);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') list.hidden = true; });
+  customElements.define('x-shadow-field', class extends HTMLElement {
+    constructor() { super(); this.attachShadow({mode: 'open'}).innerHTML =
+      '<label for="sh">Shadow City</label><input id="sh" type="text" required>'; }
+  });
+  document.getElementById('app').addEventListener('submit', e => {
+    e.preventDefault(); document.getElementById('app').hidden = true; document.getElementById('done').hidden = false; });
+</script>
+</body></html>

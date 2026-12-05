@@ -1,0 +1,30 @@
+{
+  "Waymo": {
+    "max": 5,
+    "window_days": 60
+  },
+  "Zipline": {
+    "max": 3,
+    "window_days": 30
+  },
+  "Hudson River Trading": {
+    "max": 1,
+    "window_days": null
+  },
+  "Wing": {
+    "max": 4,
+    "window_days": 30
+  },
+  "Samsung Semiconductor": {
+    "max": 10,
+    "window_days": 182,
+    "source": "each candidate is limited to 10 applications across all open jobs within a 6-month period",
+    "found": "2026-11-25"
+  },
+  "Robinhood": {
+    "max": 3,
+    "window_days": 90,
+    "source": "Candidates may submit no more than 3 applications in any 90 days.",
+    "found": "2026-12-02"
+  }
+}

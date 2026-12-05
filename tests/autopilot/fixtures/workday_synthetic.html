@@ -1,0 +1,22 @@
+<!doctype html>
+<html><body>
+<div data-automation-id="progressBar"><div data-automation-id="progressBarActiveStep">My Information</div></div>
+<div data-automation-id="formField-legalNameSection_firstName">
+  <label for="fn">First Name<abbr title="required">*</abbr></label>
+  <input id="fn" data-automation-id="legalNameSection_firstName" type="text"></div>
+<div data-automation-id="formField-countryDropdown">
+  <button id="country" aria-haspopup="listbox" aria-label="Country select one required"
+          data-automation-id="countryDropdown">Select One</button></div>
+<ul id="clist" role="listbox" hidden>
+  <li role="option">United States of America</li><li role="option">Canada</li></ul>
+<fieldset><legend>Have you previously worked for us?*</legend>
+  <label><input type="radio" name="prev" value="1">Yes</label>
+  <label><input type="radio" name="prev" value="0">No</label></fieldset>
+<button data-automation-id="pageFooterNextButton">Save and Continue</button>
+<script>
+  const btn = document.getElementById('country'), list = document.getElementById('clist');
+  btn.onclick = () => { list.hidden = !list.hidden; };
+  list.querySelectorAll('[role=option]').forEach(o => o.onclick = () => { btn.textContent = o.textContent; list.hidden = true; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') list.hidden = true; });
+</script>
+</body></html>

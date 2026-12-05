@@ -1,0 +1,510 @@
+{
+ "sections": [
+  {
+   "title": "Personal Information",
+   "fieldEntries": [
+    {
+     "id": "57a080e9-9a8b-42a6-8b12-3491c16450ef__systemfield_name",
+     "field": {
+      "id": "c41642bf-808f-49a5-8120-c6b6504e94b0",
+      "path": "_systemfield_name",
+      "humanReadablePath": "Name",
+      "title": "Name",
+      "isNullable": false,
+      "isPrivate": false,
+      "isDeactivated": false,
+      "isMany": false,
+      "metadata": {},
+      "type": "String",
+      "__autoSerializationID": "StringField"
+     },
+     "isRequired": true
+    },
+    {
+     "id": "57a080e9-9a8b-42a6-8b12-3491c16450ef_d09dff1d-4625-4085-877a-8da04e1462a4",
+     "field": {
+      "id": "d09dff1d-4625-4085-877a-8da04e1462a4",
+      "path": "d09dff1d-4625-4085-877a-8da04e1462a4",
+      "humanReadablePath": "",
+      "title": "Preferred Name",
+      "isNullable": false,
+      "isPrivate": false,
+      "isDeactivated": false,
+      "isMany": false,
+      "metadata": {},
+      "type": "String",
+      "__autoSerializationID": "StringField"
+     },
+     "isRequired": true
+    },
+    {
+     "id": "57a080e9-9a8b-42a6-8b12-3491c16450ef__systemfield_email",
+     "field": {
+      "id": "9e0a9c97-927b-4991-bacc-8832a2804724",
+      "path": "_systemfield_email",
+      "humanReadablePath": "Email",
+      "title": "Email",
+      "isNullable": false,
+      "isPrivate": false,
+      "isDeactivated": false,
+      "isMany": false,
+      "metadata": {},
+      "type": "Email",
+      "__autoSerializationID": "EmailField"
+     },
+     "isRequired": true
+    },
+    {
+     "id": "57a080e9-9a8b-42a6-8b12-3491c16450ef_7492a7ce-d8b9-449f-a4ae-e32cafca2a2b",
+     "field": {
+      "id": "7492a7ce-d8b9-449f-a4ae-e32cafca2a2b",
+      "path": "7492a7ce-d8b9-449f-a4ae-e32cafca2a2b",
+      "humanReadablePath": "",
+      "title": "Phone Number",
+      "isNullable": false,
+      "isPrivate": false,
+      "isDeactivated": false,
+      "isMany": false,
+      "metadata": {},
+      "type": "Phone",
+      "__autoSerializationID": "PhoneField"
+     },
+     "isRequired": true
+    },
+    {
+     "id": "57a080e9-9a8b-42a6-8b12-3491c16450ef_bdf510a2-fbe5-458f-a938-f647d790363f",
+     "field": {
+      "id": "bdf510a2-fbe5-458f-a938-f647d790363f",
+      "path": "bdf510a2-fbe5-458f-a938-f647d790363f",
+      "humanReadablePath": "",
+      "title": "LinkedIn Profile URL",
+      "isNullable": false,
+      "isPrivate": false,
+      "isDeactivated": false,
+      "isMany": false,
+      "metadata": {},
+      "type": "String",
+      "__autoSerializationID": "StringField"
+     },
+     "isRequired": false
+    },
+    {
+     "id": "57a080e9-9a8b-42a6-8b12-3491c16450ef_62c361f9-2e31-486a-8817-787da06d36c9",
+     "field": {
+      "id": "62c361f9-2e31-486a-8817-787da06d36c9",
+      "path": "62c361f9-2e31-486a-8817-787da06d36c9",
+      "humanReadablePath": "",
+      "title": "GitHub or Portfolio URL",
+      "isNullable": false,
+      "isPrivate": false,
+      "isDeactivated": false,
+      "isMany": false,
+      "metadata": {},
+      "type": "String",
+      "__autoSerializationID": "StringField"
+     },
+     "isRequired": false
+    },
+    {
+     "id": "57a080e9-9a8b-42a6-8b12-3491c16450ef_3200bf81-46a2-4b90-9fea-21548d1ec454",
+     "field": {
+      "id": "3200bf81-46a2-4b90-9fea-21548d1ec454",
+      "path": "3200bf81-46a2-4b90-9fea-21548d1ec454",
+      "humanReadablePath": "",
+      "title": "Which term(s) would you like to be considered for?\u00a0",
+      "isNullable": false,
+      "isPrivate": false,
+      "isDeactivated": false,
+      "isMany": false,
+      "metadata": {},
+      "type": "MultiValueSelect",
+      "selectableValues": [
+       {
+        "label": "Fall (September - December)",
+        "value": "Fall (September - December)"
+       },
+       {
+        "label": "Spring (January - May)",
+        "value": "Spring (January - May)",
+        "isArchived": false
+       },
+       {
+        "label": "Summer (May - August)",
+        "value": "Summer (May - August)",
+        "isArchived": false
+       }
+      ],
+      "__autoSerializationID": "MultiValueSelectField"
+     },
+     "isRequired": true
+    }
+   ]
+  },
+  {
+   "title": "Education",
+   "fieldEntries": [
+    {
+     "id": "57a080e9-9a8b-42a6-8b12-3491c16450ef_5cf85e42-2bb4-4195-8293-21693da387e7",
+     "field": {
+      "id": "5cf85e42-2bb4-4195-8293-21693da387e7",
+      "path": "5cf85e42-2bb4-4195-8293-21693da387e7",
+      "humanReadablePath": "",
+      "title": "College or University",
+      "isNullable": false,
+      "isPrivate": false,
+      "isDeactivated": false,
+      "isMany": false,
+      "metadata": {},
+      "type": "String",
+      "__autoSerializationID": "StringField"
+     },
+     "isRequired": true
+    },
+    {
+     "id": "57a080e9-9a8b-42a6-8b12-3491c16450ef_785b40b5-f261-4b6b-86ca-68cfe4c4427b",
+     "field": {
+      "id": "785b40b5-f261-4b6b-86ca-68cfe4c4427b",
+      "path": "785b40b5-f261-4b6b-86ca-68cfe4c4427b",
+      "humanReadablePath": "",
+      "title": "Major or Field of Study",
+      "isNullable": false,
+      "isPrivate": false,
+      "isDeactivated": false,
+      "isMany": false,
+      "metadata": {},
+      "type": "String",
+      "__autoSerializationID": "StringField"
+     },
+     "isRequired": true
+    },
+    {
+     "id": "57a080e9-9a8b-42a6-8b12-3491c16450ef_a7bef1f2-e511-497c-9f6c-fbfffc930a5f",
+     "field": {
+      "id": "a7bef1f2-e511-497c-9f6c-fbfffc930a5f",
+      "path": "a7bef1f2-e511-497c-9f6c-fbfffc930a5f",
+      "humanReadablePath": "",
+      "title": "Current Program Type",
+      "isNullable": false,
+      "isPrivate": false,
+      "isDeactivated": false,
+      "isMany": false,
+      "metadata": {},
+      "type": "ValueSelect",
+      "selectableValues": [
+       {
+        "label": "PhD",
+        "value": "PhD"
+       },
+       {
+        "label": "Master's Degree",
+        "value": "Master's Degree"
+       },
+       {
+        "label": "JD",
+        "value": "JD"
+       },
+       {
+        "label": "MBA",
+        "value": "MBA"
+       },
+       {
+        "label": "Bachelor's Degree",
+        "value": "Bachelor's Degree"
+       },
+       {
+        "label": "High School",
+        "value": "High School"
+       },
+       {
+        "label": "Other",
+        "value": "Other"
+       }
+      ],
+      "__autoSerializationID": "ValueSelectField"
+     },
+     "isRequired": true
+    },
+    {
+     "id": "57a080e9-9a8b-42a6-8b12-3491c16450ef_8d15afa1-7cee-421d-9691-3b4f2d8ffe09",
+     "field": {
+      "id": "8d15afa1-7cee-421d-9691-3b4f2d8ffe09",
+      "path": "8d15afa1-7cee-421d-9691-3b4f2d8ffe09",
+      "humanReadablePath": "",
+      "title": "Expected Graduation Date",
+      "isNullable": false,
+      "isPrivate": false,
+      "isDeactivated": false,
+      "isMany": false,
+      "metadata": {},
+      "type": "Date",
+      "__autoSerializationID": "DateField"
+     },
+     "isRequired": true
+    },
+    {
+     "id": "57a080e9-9a8b-42a6-8b12-3491c16450ef_e3397551-57ba-4581-ad68-7eed518931d3",
+     "field": {
+      "id": "e3397551-57ba-4581-ad68-7eed518931d3",
+      "path": "e3397551-57ba-4581-ad68-7eed518931d3",
+      "humanReadablePath": "",
+      "title": "Current GPA",
+      "isNullable": false,
+      "isPrivate": false,
+      "isDeactivated": false,
+      "isMany": false,
+      "metadata": {},
+      "type": "String",
+      "__autoSerializationID": "StringField"
+     },
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "title": "Availability and Logistics",
+   "fieldEntries": [
+    {
+     "id": "57a080e9-9a8b-42a6-8b12-3491c16450ef_c3e03880-ecf4-4c8e-9f7c-d9b2f7dce096",
+     "field": {
+      "id": "c3e03880-ecf4-4c8e-9f7c-d9b2f7dce096",
+      "path": "c3e03880-ecf4-4c8e-9f7c-d9b2f7dce096",
+      "humanReadablePath": "",
+      "title": "Are you able to work in-person in San Jose this summer?",
+      "isNullable": false,
+      "isPrivate": false,
+      "isDeactivated": false,
+      "isMany": false,
+      "metadata": {},
+      "type": "Boolean",
+      "__autoSerializationID": "BooleanField"
+     },
+     "isRequired": true
+    },
+    {
+     "id": "57a080e9-9a8b-42a6-8b12-3491c16450ef_211c11b2-5c1c-4328-97ae-7cbf811c77d4",
+     "field": {
+      "id": "211c11b2-5c1c-4328-97ae-7cbf811c77d4",
+      "path": "211c11b2-5c1c-4328-97ae-7cbf811c77d4",
+      "humanReadablePath": "",
+      "title": "What is your work authorization status?",
+      "isNullable": false,
+      "isPrivate": false,
+      "isDeactivated": false,
+      "isMany": false,
+      "metadata": {},
+      "type": "ValueSelect",
+      "selectableValues": [
+       {
+        "label": "US Citizen or Permanent Resident",
+        "value": "US Citizen or Permanent Resident"
+       },
+       {
+        "label": "H1B",
+        "value": "H1B"
+       },
+       {
+        "label": "TN",
+        "value": "TN"
+       },
+       {
+        "label": "F1 / Stem OPT",
+        "value": "F1 / Stem OPT"
+       },
+       {
+        "label": "L1",
+        "value": "L1"
+       },
+       {
+        "label": "E3",
+        "value": "E3"
+       },
+       {
+        "label": "Other (please explain below)",
+        "value": "Other (please explain below)"
+       }
+      ],
+      "__autoSerializationID": "ValueSelectField"
+     },
+     "isRequired": true
+    },
+    {
+     "id": "57a080e9-9a8b-42a6-8b12-3491c16450ef_bbc598f6-0cef-48be-9d3c-31177210bfd6",
+     "field": {
+      "id": "bbc598f6-0cef-48be-9d3c-31177210bfd6",
+      "path": "bbc598f6-0cef-48be-9d3c-31177210bfd6",
+      "humanReadablePath": "",
+      "title": "If you answered other:",
+      "isNullable": false,
+      "isPrivate": false,
+      "isDeactivated": false,
+      "isMany": false,
+      "metadata": {},
+      "type": "LongText",
+      "__autoSerializationID": "LongTextField"
+     },
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "title": "Short Response",
+   "fieldEntries": [
+    {
+     "id": "57a080e9-9a8b-42a6-8b12-3491c16450ef_964cd312-6baf-4fa0-a1c9-a9af13ed23e8",
+     "field": {
+      "id": "964cd312-6baf-4fa0-a1c9-a9af13ed23e8",
+      "path": "964cd312-6baf-4fa0-a1c9-a9af13ed23e8",
+      "humanReadablePath": "",
+      "title": "Why do you want to join Etched?",
+      "isNullable": false,
+      "isPrivate": false,
+      "isDeactivated": false,
+      "isMany": false,
+      "metadata": {},
+      "type": "LongText",
+      "__autoSerializationID": "LongTextField"
+     },
+     "isRequired": true
+    },
+    {
+     "id": "57a080e9-9a8b-42a6-8b12-3491c16450ef_87909a7a-2e89-4f59-a02e-cfd0dae2fbfd",
+     "field": {
+      "id": "87909a7a-2e89-4f59-a02e-cfd0dae2fbfd",
+      "path": "87909a7a-2e89-4f59-a02e-cfd0dae2fbfd",
+      "humanReadablePath": "",
+      "title": "Please provide 2-3 bullet points showcasing exceptional ability.",
+      "isNullable": false,
+      "isPrivate": false,
+      "isDeactivated": false,
+      "isMany": false,
+      "metadata": {},
+      "type": "LongText",
+      "__autoSerializationID": "LongTextField"
+     },
+     "isRequired": true
+    },
+    {
+     "id": "57a080e9-9a8b-42a6-8b12-3491c16450ef_498bcbf5-16c4-4ffd-83ef-db1b5d9bd96d",
+     "field": {
+      "id": "498bcbf5-16c4-4ffd-83ef-db1b5d9bd96d",
+      "path": "498bcbf5-16c4-4ffd-83ef-db1b5d9bd96d",
+      "humanReadablePath": "",
+      "title": "Are you open to starting full-time immediately after your internship? (either graduated or willing to take time off from school)",
+      "isNullable": false,
+      "isPrivate": false,
+      "isDeactivated": false,
+      "isMany": false,
+      "metadata": {},
+      "type": "LongText",
+      "__autoSerializationID": "LongTextField"
+     },
+     "isRequired": true
+    }
+   ]
+  },
+  {
+   "title": "Experience and Skills",
+   "fieldEntries": [
+    {
+     "id": "57a080e9-9a8b-42a6-8b12-3491c16450ef__systemfield_resume",
+     "field": {
+      "id": "f5840720-8764-47e8-9931-2db23b40055f",
+      "path": "_systemfield_resume",
+      "humanReadablePath": "Resume",
+      "title": "Resume",
+      "isNullable": false,
+      "isPrivate": false,
+      "isDeactivated": false,
+      "isMany": false,
+      "metadata": {},
+      "type": "File",
+      "__autoSerializationID": "FileField"
+     },
+     "isRequired": true
+    },
+    {
+     "id": "57a080e9-9a8b-42a6-8b12-3491c16450ef_ff05207d-c6e7-49ec-8152-f8e5528bd4a0",
+     "field": {
+      "id": "ff05207d-c6e7-49ec-8152-f8e5528bd4a0",
+      "path": "ff05207d-c6e7-49ec-8152-f8e5528bd4a0",
+      "humanReadablePath": "",
+      "title": "SAT or ACT Score",
+      "isNullable": false,
+      "isPrivate": false,
+      "isDeactivated": false,
+      "isMany": false,
+      "metadata": {},
+      "type": "String",
+      "__autoSerializationID": "StringField"
+     },
+     "isRequired": true
+    }
+   ]
+  },
+  {
+   "title": "Additional Information",
+   "fieldEntries": [
+    {
+     "id": "57a080e9-9a8b-42a6-8b12-3491c16450ef_59a782fe-125c-463e-8e7c-a0a2b2ccfd87",
+     "field": {
+      "id": "59a782fe-125c-463e-8e7c-a0a2b2ccfd87",
+      "path": "59a782fe-125c-463e-8e7c-a0a2b2ccfd87",
+      "humanReadablePath": "",
+      "title": "How did you hear about Etched?",
+      "isNullable": false,
+      "isPrivate": false,
+      "isDeactivated": false,
+      "isMany": false,
+      "metadata": {},
+      "type": "ValueSelect",
+      "selectableValues": [
+       {
+        "label": "LinkedIn",
+        "value": "LinkedIn"
+       },
+       {
+        "label": "Company Website",
+        "value": "Company Website"
+       },
+       {
+        "label": "Through a Friend",
+        "value": "Through a Friend"
+       },
+       {
+        "label": "Referral",
+        "value": "Referral"
+       },
+       {
+        "label": "Twitter/X",
+        "value": "Twitter/X"
+       },
+       {
+        "label": "Other",
+        "value": "Other"
+       }
+      ],
+      "__autoSerializationID": "ValueSelectField"
+     },
+     "isRequired": false
+    },
+    {
+     "id": "57a080e9-9a8b-42a6-8b12-3491c16450ef_d40cb5d4-405f-40b1-bc77-0d5c57d1a6e8",
+     "field": {
+      "id": "d40cb5d4-405f-40b1-bc77-0d5c57d1a6e8",
+      "path": "d40cb5d4-405f-40b1-bc77-0d5c57d1a6e8",
+      "humanReadablePath": "",
+      "title": "Is there anything else you'd like us to know?",
+      "isNullable": false,
+      "isPrivate": false,
+      "isDeactivated": false,
+      "isMany": false,
+      "metadata": {},
+      "type": "LongText",
+      "__autoSerializationID": "LongTextField"
+     },
+     "isRequired": false
+    }
+   ]
+  }
+ ]
+}

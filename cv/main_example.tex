@@ -1,0 +1,193 @@
+%% Example CV - [YOUR_NAME]
+%% Comprehensive overview of all competencies, experience, and achievements.
+%% Use as a master reference when tailoring role-specific CVs.
+%%
+%% SETUP: Run /setup to replace the fictional example content below with your actual information.
+%% US internship conventions: no photo, no DOB, no GPA by default, no LinkedIn/GitHub unless you add them.
+%% Compile with: lualatex main_example.tex
+%% (pdflatex often fails on modern MiKTeX with fontawesome5 font-expansion errors.)
+
+\documentclass[11pt,a4paper,sans]{moderncv}
+\moderncvstyle{banking}
+\moderncvcolor{blue}
+
+% Force the name and section headings to render in moderncv blue (color1).
+% Default banking leaves them black: moderncvstylebanking.sty's \colorlet
+% copies (not aliases) the pre-scheme accent colour, so the name colours are
+% frozen before \moderncvcolor runs. Re-let them after. \namefont is the hook
+% every name-style macro routes through, so this also works on moderncv 2.3.1
+% (Debian/Ubuntu apt), which has no \firstnamestyle/\lastnamestyle at all.
+\renewcommand*{\namefont}{\fontsize{34}{36}\bfseries\upshape}
+\colorlet{firstnamecolor}{color1}
+\colorlet{lastnamecolor}{color1}
+\colorlet{namecolor}{color1}
+\renewcommand*{\sectionstyle}[1]{{\sectionfont\color{color1}#1}}
+
+\usepackage[utf8]{inputenc}
+% pdflatex fallback only (the documented engine is lualatex, which skips this
+% branch). Without T1 font encoding pdflatex builds accented letters with
+% \accent, and the PDF text layer stores them decomposed - `e` + U+0300 rather
+% than U+00E8 - so an ATS keyword match on "Genève" fails while the page looks
+% right. moderncv 2.5 loads T1 itself under pdflatex; 2.3.1 (Debian/Ubuntu apt)
+% does not. \ifpdftex comes from iftex, which every moderncv version loads.
+\ifpdftex\usepackage[T1]{fontenc}\fi
+% moderncv loads hyperref itself in an \AtEndPreamble hook, so \hypersetup
+% must go in an \AtEndPreamble of our own: on moderncv < 2.4 a top-level
+% \usepackage{hyperref} clashes with the class's own
+% \RequirePackage[unicode]{hyperref}. From 2.4.0 the class passes its options
+% through \PassOptionsToPackage instead, which is what removes that clash.
+\AtEndPreamble{\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=blue,
+    pdftitle={[YOUR_NAME] - CV},
+    % Keep pdfpagemode=UseNone: this block runs after moderncv's own
+    % \AtEndPreamble (moderncv.cls sets pdfpagemode there), so a FullScreen
+    % value here would win and open every CV in fullscreen presentation mode.
+    pdfpagemode=UseNone,
+}}
+\usepackage[scale=0.80]{geometry}
+\usepackage{import}
+
+% personal data
+\name{[First]}{[Last]}
+% If you have no address to list, DELETE this whole line. \address{}{}{} fails
+% with "There's no line here to end" on every moderncv version.
+\address{[Your Address, City, Country]}{}{}
+\phone[mobile]{[+XX XXXXXXXXXX]}
+\email{[your.email@example.com]}
+% Optional: add \extrainfo{\href{[https://linkedin.com/in/your-profile]}{LinkedIn}} if you want it on the CV.
+
+\begin{document}
+
+\makecvtitle
+
+% ============================================================
+%     PROFILE STATEMENT
+% ============================================================
+
+\vspace{6pt}
+\small{[Fictional example] Electrical engineering student ([Your University], B.S. Electrical Engineering expected [Month Year]) with hands-on board-level hardware and embedded firmware experience. Led a product's hardware through 3 PCB revisions, caught faults in a pre-production audit, and cut board cost by 40\%. Seeking a [Term Year] electrical engineering internship.}
+
+% ============================================================
+%     CORE COMPETENCIES
+% ============================================================
+
+\section{Core Competencies}
+\vspace{1pt}
+\begin{itemize}
+
+\item \textbf{Hardware}: PCB design (4-layer, mixed-signal), DFM, board bring-up, power (buck/boost, USB-C PD), CAN, [your other hardware skills].
+
+\item \textbf{Firmware}: C, C++, FreeRTOS, STM32, ESP32, Python, [your other languages and frameworks].
+
+\item \textbf{CAD \& Tools}: KiCad, SPICE (ngspice), Fusion 360, [your other tools].
+
+\end{itemize}
+
+% ============================================================
+%     PROFESSIONAL EXPERIENCE
+% ============================================================
+
+\section{Professional Experience}
+\vspace{3pt}
+\begin{itemize}
+
+% --- Most Recent Role (ongoing) ---
+\item{\cventry{[Mon Year] - Present}{Hardware Engineering Intern}{Example Company}{[City, State]}{}{\vspace{1pt}
+\begin{itemize}
+    \item {Led hardware for a [product type] through 3 PCB revisions on a 4-layer board with USB-C Power Delivery and buck regulators for every logic rail.}
+    \item {Ran a pre-production audit that caught [N] board-killing faults before release; shipped the final revision to fab with zero DRC/ERC errors.}
+    \item {Cut board cost from \$[X] to \$[Y] per unit by moving to single-sided assembly and consolidating the BOM.}
+    \item {Brought up ESP32 firmware (C++) and fixed [describe the bug and the measurable result].}
+\end{itemize}}}
+
+\vspace{3pt}
+
+% --- Contract Role ---
+\item{\cventry{[Mon Year] - [Mon Year]}{Embedded Hardware Engineer (Contract)}{Example Client}{Remote}{}{\vspace{1pt}
+\begin{itemize}
+    \item {Designed a low-power STM32 board and wrote bare-metal C firmware that sleeps at $\sim$[X]\,$\mu$A, giving [N]+ years on a coin cell vs.\ a [N]-month spec.}
+    \item {Used SPICE worst-case simulation to find a fault before hardware, fixed with [describe fix].}
+\end{itemize}}}
+
+\vspace{3pt}
+
+% --- Earlier Role ---
+\item{\cventry{[Mon Year] - [Mon Year]}{Engineering Intern}{Example Company}{[City, State]}{}{\vspace{1pt}
+\begin{itemize}
+    \item {[One concrete responsibility or result with a number.]}
+\end{itemize}}}
+
+\end{itemize}
+
+% ============================================================
+%     PROJECTS
+% ============================================================
+
+\section{Projects}
+\vspace{1pt}
+\begin{itemize}
+
+\item{\cventry{[Year]}{Example Project: CAN-Bus Dashboard}{ESP32, KiCad, C}{}{}{\vspace{1pt}
+\begin{itemize}
+    \item {Built a dashboard that shows live engine data read over CAN.}
+    \item {Designed a 4-layer board with a protected 12\,V automotive power front end.}
+    \item {Validated the firmware against [N] scripted CAN scenarios in a desktop simulator before flashing hardware.}
+\end{itemize}}}
+
+\vspace{3pt}
+
+\item{\cventry{[Year]}{Example Project: Custom PCB Product}{Fusion 360, KiCad}{}{}{\vspace{1pt}
+\begin{itemize}
+    \item {[One concrete result with a number.]}
+\end{itemize}}}
+
+\end{itemize}
+
+% ============================================================
+%     EDUCATION
+% ============================================================
+
+\section{Education}
+\vspace{1pt}
+\begin{itemize}
+
+% Describe education exactly as it is. For a transfer track or pending admission,
+% say so; never list a school you are not yet attending as your current institution.
+\item{\cventry{[Mon Year] - Present}{Electrical Engineering}{[Your University]}{[City, State]}{}{\vspace{1pt}
+In progress. B.S. in Electrical Engineering, expected [Month Year]. Coursework: [Digital Logic Design, Differential Equations, ...].
+}}
+
+\end{itemize}
+
+% ============================================================
+%     LEADERSHIP & STUDENT ORGANIZATIONS
+% ============================================================
+
+\section{Student Organizations}
+\vspace{1pt}
+\begin{itemize}
+
+\item{\cventry{[Mon Year] - [Mon Year]}{Electrical Engineer}{Example Student Space Club}{[City, State]}{}{\vspace{1pt}
+[One concrete responsibility or result.]
+}}
+
+\end{itemize}
+
+% ============================================================
+%     LANGUAGES
+% ============================================================
+
+\section{Languages}
+\vspace{1pt}
+\begin{itemize}
+\item {[Language] ([level]).}
+\end{itemize}
+
+% Publications, Honors and Awards: add sections here if you have them.
+% References: US internship CVs usually omit a References section.
+% Add "Available upon request." only once references are lined up.
+
+\end{document}

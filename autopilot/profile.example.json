@@ -1,0 +1,71 @@
+{
+  "_readme": "Copy to profile.json (gitignored) and fill in. candidate: name/email/phone (email = every application's address; phone = text_me.sh default); current_school and school_aliases ([name, required words in the offered option or null], most preferred first; 'Other' is appended) drive school dropdowns; gpa {answer, max, note} is the only GPA answer the guard allows (omit gpa for no GPA rule); not_yet_admitted lists schools the candidate must never claim admission to (omit for no rule). address/work/education feed Workday. Any candidate key may be omitted.",
+  "candidate": {
+    "name": "Alex Rivera",
+    "email": "alex.rivera@example.com",
+    "phone": "+15550100123",
+    "current_school": "Example Community College",
+    "school_aliases": [
+      [
+        "Example Community College",
+        null
+      ],
+      [
+        "State University",
+        null
+      ],
+      [
+        "State University - Main Campus",
+        null
+      ],
+      [
+        "State",
+        "main campus"
+      ]
+    ],
+    "gpa": {
+      "answer": "Below 2.5",
+      "max": 2.5,
+      "note": "GPA available on request."
+    },
+    "not_yet_admitted": [
+      "Example Institute of Technology"
+    ],
+    "eeo": {
+      "_comment": "optional; leave out to decline self-identification questions",
+      "gender": "",
+      "race": "",
+      "hispanic_latino": ""
+    }
+  },
+  "address": {
+    "line1": "1 Main St",
+    "city": "Springfield",
+    "state": "New Jersey",
+    "postal_code": "07081",
+    "country": "United States of America"
+  },
+  "work": [
+    {
+      "title": "Hardware Engineering Intern",
+      "company": "Acme Devices",
+      "location": "Springfield, NJ",
+      "start": "06/2025",
+      "end": null,
+      "description": "Short description of the role."
+    }
+  ],
+  "education": [
+    {
+      "school": "Example Community College",
+      "degree": [
+        "Bachelor's Degree",
+        "Bachelor of Science",
+        "BS"
+      ],
+      "field": "Electrical Engineering",
+      "from_year": "2026",
+      "to_year": "2028"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<!-- SYNTHETIC: SmartRecruiters oneclick-ui stand-in; replace with a real capture at rollout (blocked by SR anti-bot 2026-10-14) -->
+<html lang="en"><head><meta charset="utf-8"><title>Apply - Example Co</title></head>
+<body>
+<spl-app>
+  <template shadowrootmode="open">
+    <h1>Apply to Example Co</h1>
+    <section id="step1">
+      <h2>Contact information</h2>
+      <spl-input>
+        <template shadowrootmode="open">
+          <label for="input">First name *</label><input id="input" name="firstName" type="text" required>
+        </template>
+      </spl-input>
+      <spl-input>
+        <template shadowrootmode="open">
+          <label for="input">Last name *</label><input id="input" name="lastName" type="text" required>
+        </template>
+      </spl-input>
+      <spl-input>
+        <template shadowrootmode="open">
+          <label for="input">Email *</label><input id="input" type="email" required>
+        </template>
+      </spl-input>
+      <spl-input>
+        <template shadowrootmode="open">
+          <label for="input">Phone number</label><input id="input" type="tel">
+        </template>
+      </spl-input>
+      <spl-file>
+        <template shadowrootmode="open">
+          <label for="resume">Resume *</label><input id="resume" type="file" required>
+          <button type="button">Submit resume</button>
+        </template>
+      </spl-file>
+      <spl-select>
+        <template shadowrootmode="open">
+          <label for="sel">Work authorization *</label>
+          <select id="sel" required>
+            <option value="">Select one</option>
+            <option value="a">Authorized to work in the US</option>
+            <option value="b">Require sponsorship</option>
+          </select>
+        </template>
+      </spl-select>
+      <spl-radio>
+        <template shadowrootmode="open">
+          <fieldset>
+            <legend>Are you willing to relocate? *</legend>
+            <label><input type="radio" name="relocate" value="yes" required> Yes</label>
+            <label><input type="radio" name="relocate" value="no"> No</label>
+          </fieldset>
+        </template>
+      </spl-radio>
+      <button type="button">Next</button>
+    </section>
+    <section id="step2" hidden>
+      <h2>Additional questions</h2>
+      <spl-textarea>
+        <template shadowrootmode="open">
+          <label for="why">Why are you interested in this role? *</label><textarea id="why" required></textarea>
+        </template>
+      </spl-textarea>
+      <button type="button">Back</button>
+      <button type="button">Submit</button>
+    </section>
+  </template>
+</spl-app>
+</body></html>

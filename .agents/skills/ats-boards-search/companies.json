@@ -1,0 +1,1058 @@
+{
+  "_comment": "Edit freely. Each entry: name, ats (greenhouse|lever|ashby), slug (the board token in the public API URL), tags. Set \"enabled\": false to keep an entry but skip it. Weapons makers are deliberately excluded (loosened 2026-11-15: non-weapons space/defense-adjacent boards are in) - see url-reference.md. Run `cli.ts companies --verify` after edits.",
+  "verified": "2026-11-15",
+  "companies": [
+    {
+      "name": "Lucid Motors",
+      "ats": "greenhouse",
+      "slug": "lucidmotors",
+      "tags": [
+        "ev"
+      ]
+    },
+    {
+      "name": "Scout Motors",
+      "ats": "greenhouse",
+      "slug": "scoutmotors",
+      "tags": [
+        "ev"
+      ]
+    },
+    {
+      "name": "Harbinger",
+      "ats": "greenhouse",
+      "slug": "harbingermotors",
+      "tags": [
+        "ev"
+      ]
+    },
+    {
+      "name": "ChargePoint",
+      "ats": "greenhouse",
+      "slug": "chargepoint",
+      "tags": [
+        "ev",
+        "energy"
+      ]
+    },
+    {
+      "name": "Zoox",
+      "ats": "lever",
+      "slug": "zoox",
+      "tags": [
+        "av",
+        "ev",
+        "robotics"
+      ]
+    },
+    {
+      "name": "Waymo",
+      "ats": "greenhouse",
+      "slug": "waymo",
+      "tags": [
+        "av",
+        "robotics"
+      ]
+    },
+    {
+      "name": "Nuro",
+      "ats": "greenhouse",
+      "slug": "nuro",
+      "tags": [
+        "av",
+        "robotics"
+      ]
+    },
+    {
+      "name": "Motional",
+      "ats": "greenhouse",
+      "slug": "motional",
+      "tags": [
+        "av"
+      ]
+    },
+    {
+      "name": "Stack AV",
+      "ats": "greenhouse",
+      "slug": "stackav",
+      "tags": [
+        "av"
+      ]
+    },
+    {
+      "name": "Aeva",
+      "ats": "lever",
+      "slug": "aeva",
+      "tags": [
+        "av",
+        "semis"
+      ]
+    },
+    {
+      "name": "Waabi",
+      "ats": "lever",
+      "slug": "waabi",
+      "tags": [
+        "av"
+      ]
+    },
+    {
+      "name": "Archer Aviation",
+      "ats": "greenhouse",
+      "slug": "archer56",
+      "tags": [
+        "aerospace",
+        "ev"
+      ]
+    },
+    {
+      "name": "Boom Supersonic",
+      "ats": "ashby",
+      "slug": "boom",
+      "tags": [
+        "aerospace"
+      ]
+    },
+    {
+      "name": "Electra.aero",
+      "ats": "greenhouse",
+      "slug": "electraaero",
+      "tags": [
+        "aerospace",
+        "ev"
+      ]
+    },
+    {
+      "name": "Reliable Robotics",
+      "ats": "ashby",
+      "slug": "reliable-robotics",
+      "tags": [
+        "aerospace",
+        "robotics"
+      ]
+    },
+    {
+      "name": "Zipline",
+      "ats": "greenhouse",
+      "slug": "flyzipline",
+      "tags": [
+        "robotics",
+        "aerospace"
+      ]
+    },
+    {
+      "name": "Figure AI",
+      "ats": "greenhouse",
+      "slug": "figureai",
+      "tags": [
+        "robotics"
+      ]
+    },
+    {
+      "name": "Agility Robotics",
+      "ats": "greenhouse",
+      "slug": "agilityrobotics",
+      "tags": [
+        "robotics"
+      ]
+    },
+    {
+      "name": "Apptronik",
+      "ats": "greenhouse",
+      "slug": "apptronik",
+      "tags": [
+        "robotics"
+      ]
+    },
+    {
+      "name": "1X",
+      "ats": "ashby",
+      "slug": "1x",
+      "tags": [
+        "robotics"
+      ]
+    },
+    {
+      "name": "Physical Intelligence",
+      "ats": "ashby",
+      "slug": "physicalintelligence",
+      "tags": [
+        "robotics"
+      ]
+    },
+    {
+      "name": "The Bot Company",
+      "ats": "ashby",
+      "slug": "thebotcompany",
+      "tags": [
+        "robotics"
+      ]
+    },
+    {
+      "name": "Collaborative Robotics",
+      "ats": "ashby",
+      "slug": "cobot",
+      "tags": [
+        "robotics"
+      ]
+    },
+    {
+      "name": "Bedrock Robotics",
+      "ats": "ashby",
+      "slug": "bedrock-robotics",
+      "tags": [
+        "robotics"
+      ]
+    },
+    {
+      "name": "Serve Robotics",
+      "ats": "ashby",
+      "slug": "serverobotics",
+      "tags": [
+        "robotics"
+      ]
+    },
+    {
+      "name": "Carbon Robotics",
+      "ats": "ashby",
+      "slug": "carbon-robotics",
+      "tags": [
+        "robotics",
+        "climate"
+      ]
+    },
+    {
+      "name": "Dexterity",
+      "ats": "lever",
+      "slug": "dexterity",
+      "tags": [
+        "robotics"
+      ]
+    },
+    {
+      "name": "Bright Machines",
+      "ats": "lever",
+      "slug": "brightmachines",
+      "tags": [
+        "robotics"
+      ]
+    },
+    {
+      "name": "Pickle Robot",
+      "ats": "lever",
+      "slug": "picklerobot",
+      "tags": [
+        "robotics"
+      ]
+    },
+    {
+      "name": "Ambi Robotics",
+      "ats": "lever",
+      "slug": "ambirobotics",
+      "tags": [
+        "robotics"
+      ]
+    },
+    {
+      "name": "Path Robotics",
+      "ats": "greenhouse",
+      "slug": "pathrobotics",
+      "tags": [
+        "robotics"
+      ]
+    },
+    {
+      "name": "Locus Robotics",
+      "ats": "greenhouse",
+      "slug": "locusrobotics",
+      "tags": [
+        "robotics"
+      ]
+    },
+    {
+      "name": "Diligent Robotics",
+      "ats": "greenhouse",
+      "slug": "diligentrobotics",
+      "tags": [
+        "robotics",
+        "medtech"
+      ]
+    },
+    {
+      "name": "Formic",
+      "ats": "greenhouse",
+      "slug": "formic",
+      "tags": [
+        "robotics"
+      ]
+    },
+    {
+      "name": "Neuralink",
+      "ats": "greenhouse",
+      "slug": "neuralink",
+      "tags": [
+        "medtech"
+      ]
+    },
+    {
+      "name": "Butterfly Network",
+      "ats": "greenhouse",
+      "slug": "butterflynetwork",
+      "tags": [
+        "medtech"
+      ]
+    },
+    {
+      "name": "Element Biosciences",
+      "ats": "greenhouse",
+      "slug": "elementbiosciences",
+      "tags": [
+        "medtech"
+      ]
+    },
+    {
+      "name": "Ultima Genomics",
+      "ats": "greenhouse",
+      "slug": "ultimagenomics",
+      "tags": [
+        "medtech"
+      ]
+    },
+    {
+      "name": "Oura",
+      "ats": "greenhouse",
+      "slug": "oura",
+      "tags": [
+        "consumer",
+        "medtech"
+      ]
+    },
+    {
+      "name": "Whoop",
+      "ats": "ashby",
+      "slug": "whoop",
+      "tags": [
+        "consumer",
+        "medtech"
+      ]
+    },
+    {
+      "name": "Eight Sleep",
+      "ats": "ashby",
+      "slug": "eightsleep",
+      "tags": [
+        "consumer",
+        "nj-ny"
+      ]
+    },
+    {
+      "name": "Formlabs",
+      "ats": "greenhouse",
+      "slug": "formlabs",
+      "tags": [
+        "consumer"
+      ]
+    },
+    {
+      "name": "Peloton",
+      "ats": "greenhouse",
+      "slug": "peloton",
+      "tags": [
+        "consumer",
+        "nj-ny"
+      ]
+    },
+    {
+      "name": "Nothing",
+      "ats": "greenhouse",
+      "slug": "nothing",
+      "tags": [
+        "consumer"
+      ],
+      "enabled": false
+    },
+    {
+      "name": "Samsara",
+      "ats": "greenhouse",
+      "slug": "samsara",
+      "tags": [
+        "consumer"
+      ]
+    },
+    {
+      "name": "Verkada",
+      "ats": "greenhouse",
+      "slug": "verkada",
+      "tags": [
+        "consumer"
+      ]
+    },
+    {
+      "name": "Redwood Materials",
+      "ats": "greenhouse",
+      "slug": "redwoodmaterials",
+      "tags": [
+        "energy",
+        "climate",
+        "ev"
+      ]
+    },
+    {
+      "name": "Commonwealth Fusion Systems",
+      "ats": "lever",
+      "slug": "cfsenergy",
+      "tags": [
+        "energy",
+        "climate"
+      ]
+    },
+    {
+      "name": "Helion",
+      "ats": "ashby",
+      "slug": "helion",
+      "tags": [
+        "energy",
+        "climate"
+      ]
+    },
+    {
+      "name": "Pacific Fusion",
+      "ats": "greenhouse",
+      "slug": "pacificfusion",
+      "tags": [
+        "energy",
+        "climate"
+      ]
+    },
+    {
+      "name": "Oklo",
+      "ats": "greenhouse",
+      "slug": "oklo",
+      "tags": [
+        "energy",
+        "climate"
+      ]
+    },
+    {
+      "name": "Kairos Power",
+      "ats": "greenhouse",
+      "slug": "kairospower",
+      "tags": [
+        "energy",
+        "climate"
+      ]
+    },
+    {
+      "name": "Form Energy",
+      "ats": "ashby",
+      "slug": "formenergy",
+      "tags": [
+        "energy",
+        "climate"
+      ]
+    },
+    {
+      "name": "Base Power",
+      "ats": "ashby",
+      "slug": "base-power",
+      "tags": [
+        "energy",
+        "climate"
+      ]
+    },
+    {
+      "name": "Span",
+      "ats": "ashby",
+      "slug": "span",
+      "tags": [
+        "energy",
+        "consumer"
+      ]
+    },
+    {
+      "name": "Lunar Energy",
+      "ats": "greenhouse",
+      "slug": "lunarenergy",
+      "tags": [
+        "energy",
+        "climate"
+      ]
+    },
+    {
+      "name": "Electric Hydrogen",
+      "ats": "greenhouse",
+      "slug": "eh2",
+      "tags": [
+        "energy",
+        "climate"
+      ]
+    },
+    {
+      "name": "Fervo Energy",
+      "ats": "greenhouse",
+      "slug": "fervoenergy",
+      "tags": [
+        "energy",
+        "climate"
+      ]
+    },
+    {
+      "name": "Antora Energy",
+      "ats": "greenhouse",
+      "slug": "antora",
+      "tags": [
+        "energy",
+        "climate"
+      ]
+    },
+    {
+      "name": "Rondo Energy",
+      "ats": "greenhouse",
+      "slug": "rondoenergy",
+      "tags": [
+        "energy",
+        "climate"
+      ]
+    },
+    {
+      "name": "Mainspring Energy",
+      "ats": "lever",
+      "slug": "mainspringenergy",
+      "tags": [
+        "energy",
+        "climate"
+      ]
+    },
+    {
+      "name": "Exowatt",
+      "ats": "lever",
+      "slug": "exowatt",
+      "tags": [
+        "energy",
+        "climate"
+      ]
+    },
+    {
+      "name": "Arbor Energy",
+      "ats": "greenhouse",
+      "slug": "arborenergy",
+      "tags": [
+        "energy",
+        "climate"
+      ]
+    },
+    {
+      "name": "Gridware",
+      "ats": "lever",
+      "slug": "gridware",
+      "tags": [
+        "energy",
+        "climate"
+      ]
+    },
+    {
+      "name": "Sila",
+      "ats": "lever",
+      "slug": "sila",
+      "tags": [
+        "energy",
+        "ev",
+        "climate"
+      ]
+    },
+    {
+      "name": "Group14 Technologies",
+      "ats": "greenhouse",
+      "slug": "group14",
+      "tags": [
+        "energy",
+        "ev",
+        "climate"
+      ]
+    },
+    {
+      "name": "Factorial Energy",
+      "ats": "greenhouse",
+      "slug": "factorialenergy",
+      "tags": [
+        "energy",
+        "ev"
+      ]
+    },
+    {
+      "name": "Electra (clean iron)",
+      "ats": "greenhouse",
+      "slug": "electrasteel",
+      "tags": [
+        "climate"
+      ]
+    },
+    {
+      "name": "Heirloom",
+      "ats": "ashby",
+      "slug": "heirloomcarbon",
+      "tags": [
+        "climate"
+      ]
+    },
+    {
+      "name": "Twelve",
+      "ats": "ashby",
+      "slug": "twelve",
+      "tags": [
+        "climate"
+      ]
+    },
+    {
+      "name": "Cerebras",
+      "ats": "ashby",
+      "slug": "cerebras",
+      "tags": [
+        "semis"
+      ]
+    },
+    {
+      "name": "Tenstorrent",
+      "ats": "greenhouse",
+      "slug": "tenstorrent",
+      "tags": [
+        "semis"
+      ]
+    },
+    {
+      "name": "Etched",
+      "ats": "ashby",
+      "slug": "etched",
+      "tags": [
+        "semis"
+      ]
+    },
+    {
+      "name": "Lightmatter",
+      "ats": "greenhouse",
+      "slug": "lightmatter",
+      "tags": [
+        "semis"
+      ]
+    },
+    {
+      "name": "SambaNova",
+      "ats": "greenhouse",
+      "slug": "sambanovasystems",
+      "tags": [
+        "semis"
+      ]
+    },
+    {
+      "name": "Astera Labs",
+      "ats": "greenhouse",
+      "slug": "asteralabs",
+      "tags": [
+        "semis"
+      ]
+    },
+    {
+      "name": "d-Matrix",
+      "ats": "ashby",
+      "slug": "d-matrix",
+      "tags": [
+        "semis"
+      ]
+    },
+    {
+      "name": "MatX",
+      "ats": "ashby",
+      "slug": "matx",
+      "tags": [
+        "semis"
+      ]
+    },
+    {
+      "name": "Quadric",
+      "ats": "ashby",
+      "slug": "quadric",
+      "tags": [
+        "semis"
+      ]
+    },
+    {
+      "name": "Efficient Computer",
+      "ats": "greenhouse",
+      "slug": "efficientcomputer",
+      "tags": [
+        "semis"
+      ]
+    },
+    {
+      "name": "Normal Computing",
+      "ats": "ashby",
+      "slug": "normalcomputing",
+      "tags": [
+        "semis",
+        "nj-ny"
+      ]
+    },
+    {
+      "name": "Extropic",
+      "ats": "ashby",
+      "slug": "extropic",
+      "tags": [
+        "semis"
+      ]
+    },
+    {
+      "name": "PsiQuantum",
+      "ats": "greenhouse",
+      "slug": "psiquantum",
+      "tags": [
+        "quantum",
+        "semis"
+      ]
+    },
+    {
+      "name": "Rigetti",
+      "ats": "lever",
+      "slug": "rigetti",
+      "tags": [
+        "quantum",
+        "semis"
+      ]
+    },
+    {
+      "name": "Atom Computing",
+      "ats": "lever",
+      "slug": "atomcomputing",
+      "tags": [
+        "quantum"
+      ]
+    },
+    {
+      "name": "Jane Street",
+      "ats": "greenhouse",
+      "slug": "janestreet",
+      "tags": [
+        "quant",
+        "nj-ny"
+      ]
+    },
+    {
+      "name": "Hudson River Trading",
+      "ats": "greenhouse",
+      "slug": "wehrtyou",
+      "tags": [
+        "quant",
+        "nj-ny"
+      ]
+    },
+    {
+      "name": "IMC Trading",
+      "ats": "greenhouse",
+      "slug": "imc",
+      "tags": [
+        "quant"
+      ]
+    },
+    {
+      "name": "Jump Trading",
+      "ats": "greenhouse",
+      "slug": "jumptrading",
+      "tags": [
+        "quant"
+      ]
+    },
+    {
+      "name": "Optiver",
+      "ats": "greenhouse",
+      "slug": "optiverus",
+      "tags": [
+        "quant"
+      ]
+    },
+    {
+      "name": "DRW",
+      "ats": "greenhouse",
+      "slug": "drweng",
+      "tags": [
+        "quant"
+      ]
+    },
+    {
+      "name": "Tower Research Capital",
+      "ats": "greenhouse",
+      "slug": "towerresearchcapital",
+      "tags": [
+        "quant",
+        "nj-ny"
+      ]
+    },
+    {
+      "name": "Old Mission",
+      "ats": "greenhouse",
+      "slug": "oldmissioncapital",
+      "tags": [
+        "quant"
+      ],
+      "enabled": false
+    },
+    {
+      "name": "Akuna Capital",
+      "ats": "greenhouse",
+      "slug": "akunacapital",
+      "tags": [
+        "quant"
+      ]
+    },
+    {
+      "name": "Virtu Financial",
+      "ats": "greenhouse",
+      "slug": "virtu",
+      "tags": [
+        "quant",
+        "nj-ny"
+      ]
+    },
+    {
+      "name": "Vatic Labs",
+      "ats": "greenhouse",
+      "slug": "vaticlabs",
+      "tags": [
+        "quant",
+        "nj-ny"
+      ]
+    },
+    {
+      "name": "Chicago Trading Company",
+      "ats": "greenhouse",
+      "slug": "chicagotrading",
+      "tags": [
+        "quant"
+      ]
+    },
+    {
+      "name": "Belvedere Trading",
+      "ats": "lever",
+      "slug": "belvederetrading",
+      "tags": [
+        "quant"
+      ]
+    },
+    {
+      "name": "Flow Traders",
+      "ats": "greenhouse",
+      "slug": "flowtraders",
+      "tags": [
+        "quant",
+        "nj-ny"
+      ]
+    },
+    {
+      "name": "Squarepoint Capital",
+      "ats": "greenhouse",
+      "slug": "squarepointcapital",
+      "tags": [
+        "quant",
+        "nj-ny"
+      ]
+    },
+    {
+      "name": "Da Vinci",
+      "ats": "greenhouse",
+      "slug": "davinciderivatives",
+      "tags": [
+        "quant"
+      ]
+    },
+    {
+      "name": "Geneva Trading",
+      "ats": "greenhouse",
+      "slug": "genevatrading",
+      "tags": [
+        "quant"
+      ]
+    },
+    {
+      "name": "SpaceX",
+      "ats": "greenhouse",
+      "slug": "spacex",
+      "tags": [
+        "aerospace"
+      ]
+    },
+    {
+      "name": "Rocket Lab",
+      "ats": "greenhouse",
+      "slug": "rocketlab",
+      "tags": [
+        "aerospace"
+      ]
+    },
+    {
+      "name": "Relativity Space",
+      "ats": "greenhouse",
+      "slug": "relativity",
+      "tags": [
+        "aerospace"
+      ]
+    },
+    {
+      "name": "Astranis",
+      "ats": "greenhouse",
+      "slug": "astranis",
+      "tags": [
+        "aerospace"
+      ]
+    },
+    {
+      "name": "Varda Space",
+      "ats": "greenhouse",
+      "slug": "vardaspace",
+      "tags": [
+        "aerospace"
+      ]
+    },
+    {
+      "name": "Northwood Space",
+      "ats": "ashby",
+      "slug": "northwoodspace",
+      "tags": [
+        "aerospace"
+      ]
+    },
+    {
+      "name": "Hadrian",
+      "ats": "ashby",
+      "slug": "hadrian-automation",
+      "tags": [
+        "aerospace"
+      ]
+    },
+    {
+      "name": "Radiant Industries",
+      "ats": "ashby",
+      "slug": "radiant-industries",
+      "tags": [
+        "energy"
+      ]
+    },
+    {
+      "name": "Valar Atomics",
+      "ats": "greenhouse",
+      "slug": "valaratomics",
+      "tags": [
+        "energy"
+      ]
+    },
+    {
+      "name": "Skydio",
+      "ats": "ashby",
+      "slug": "skydio",
+      "tags": [
+        "robotics"
+      ]
+    },
+    {
+      "name": "CHAOS Industries",
+      "ats": "greenhouse",
+      "slug": "chaosindustries",
+      "tags": [
+        "aerospace"
+      ]
+    },
+    {
+      "name": "Vannevar Labs",
+      "ats": "greenhouse",
+      "slug": "vannevarlabs",
+      "tags": [
+        "aerospace"
+      ]
+    },
+    {
+      "name": "Astro Mechanica",
+      "ats": "ashby",
+      "slug": "astro-mechanica",
+      "tags": [
+        "aerospace"
+      ]
+    },
+    {
+      "name": "Arc Boats",
+      "ats": "greenhouse",
+      "slug": "arcboatcompany",
+      "tags": [
+        "ev"
+      ]
+    },
+    {
+      "name": "Atoms",
+      "ats": "greenhouse",
+      "slug": "atoms",
+      "tags": [
+        "robotics"
+      ]
+    },
+    {
+      "name": "HP IQ",
+      "ats": "greenhouse",
+      "slug": "hpiq",
+      "tags": [
+        "consumer"
+      ]
+    },
+    {
+      "name": "Inversion Space",
+      "ats": "greenhouse",
+      "slug": "inversionspace",
+      "tags": [
+        "aerospace"
+      ]
+    },
+    {
+      "name": "Muon Space",
+      "ats": "greenhouse",
+      "slug": "muonspace",
+      "tags": [
+        "aerospace"
+      ]
+    },
+    {
+      "name": "Parallel Systems",
+      "ats": "greenhouse",
+      "slug": "parallel",
+      "tags": [
+        "ev"
+      ]
+    },
+    {
+      "name": "Rugged Robotics",
+      "ats": "greenhouse",
+      "slug": "ruggedrobotics",
+      "tags": [
+        "robotics"
+      ]
+    },
+    {
+      "name": "Loft Orbital",
+      "ats": "lever",
+      "slug": "loftorbital",
+      "tags": [
+        "aerospace"
+      ]
+    },
+    {
+      "name": "Pivotal Aero",
+      "ats": "lever",
+      "slug": "pivotal",
+      "tags": [
+        "aerospace"
+      ]
+    },
+    {
+      "name": "Skyband Systems",
+      "ats": "ashby",
+      "slug": "skyband systems",
+      "tags": [
+        "aerospace"
+      ]
+    }
+  ]
+}
