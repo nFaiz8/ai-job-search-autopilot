@@ -125,6 +125,7 @@ autopilot/.browser-profile/
 autopilot/runs/
 autopilot/logs/
 autopilot/.lock
+autopilot/.daily.lock
 autopilot/PAUSE
 autopilot/seen.json
 autopilot/accounts.csv

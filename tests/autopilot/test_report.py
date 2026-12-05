@@ -5,6 +5,7 @@ from datetime import date
 from pathlib import Path
 from unittest import mock
 
+from autopilot import compat
 from autopilot.report import Outcome, notify, summary_line, write_digest
 
 OUT = [
@@ -40,7 +41,8 @@ class Report(unittest.TestCase):
 
     def test_notify_passes_text_as_argv_only(self):
         calls = []
-        notify(INJECTION, "Submitted 1", run=lambda cmd, **kw: calls.append((cmd, kw)))
+        with mock.patch.object(compat, "IS_WINDOWS", False):
+            notify(INJECTION, "Submitted 1", run=lambda cmd, **kw: calls.append((cmd, kw)))
         cmd, kw = calls[0]
         self.assertEqual(cmd[0], "osascript")
         self.assertEqual(cmd[-2:], [INJECTION, "Submitted 1"])
@@ -49,6 +51,16 @@ class Report(unittest.TestCase):
             self.assertNotIn(INJECTION, script)
             self.assertNotIn("pwned", script)
         self.assertEqual(kw, {"check": False, "timeout": 10})
+
+    def test_windows_notify_passes_text_in_the_environment_only(self):
+        calls = []
+        with mock.patch.object(compat, "IS_WINDOWS", True):
+            notify(INJECTION, "Submitted 1", run=lambda cmd, **kw: calls.append((cmd, kw)))
+        cmd, kw = calls[0]
+        self.assertEqual(cmd[0], "powershell.exe")
+        self.assertNotIn(INJECTION, " ".join(cmd))
+        self.assertEqual((kw["env"]["AUTOPILOT_NOTIFY_TITLE"], kw["env"]["AUTOPILOT_NOTIFY_MESSAGE"]),
+                         (INJECTION, "Submitted 1"))
 
     def test_notify_swallows_failure(self):
         def boom(cmd, **kw):

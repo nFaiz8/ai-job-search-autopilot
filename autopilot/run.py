@@ -5,8 +5,6 @@
   python3 -m autopilot.run --only URL --company NAME --title TITLE   # one posting (rollout testing)
 A file autopilot/PAUSE makes every run a dry run."""
 import argparse
-import errno
-import fcntl
 import functools
 import json
 import os
@@ -25,7 +23,7 @@ from autopilot.ledger import Accounts, Seen, Tracker
 from autopilot.markers import Markers
 from autopilot.models import Candidate
 from autopilot.paths import DAILY_CAP, Settings
-from autopilot import ask_user
+from autopilot import ask_user, compat
 from autopilot.pipeline import Deps, run_all
 from autopilot.report import notify, summary_line, write_digest
 from autopilot.scrape import bun_runner, scrape
@@ -36,14 +34,15 @@ def _take_lock(s) -> int | None:
     lock when the holder exits, however it dies, so there is no stale-lock guessing. The file itself is never
     removed (unlinking would let two runs lock different inodes); the pid inside is for diagnostics only.
     The fd is not inherited by child processes (PEP 446), so a leftover child never keeps the lock."""
-    fd = os.open(s.lock, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o644)
+    fd = compat.open_lock_file(s.lock)
     try:
-        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except OSError as e:
+        locked = compat.try_lock(fd)
+    except OSError:
         os.close(fd)
-        if e.errno in (errno.EWOULDBLOCK, errno.EAGAIN):
-            return None
         raise
+    if not locked:
+        os.close(fd)
+        return None
     os.ftruncate(fd, 0)
     os.write(fd, str(os.getpid()).encode())
     return fd

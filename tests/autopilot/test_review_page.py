@@ -190,12 +190,13 @@ class LiveAskTests(unittest.TestCase):
             push.assert_not_called()
 
     def test_sync_skips_the_pull_while_a_run_holds_the_lock(self):
-        import fcntl, os
+        import os
+        from autopilot import compat
         with tempfile.TemporaryDirectory() as d:
             settings = Settings.for_root(Path(d))
             settings.autopilot.mkdir(parents=True, exist_ok=True)
             fd = os.open(settings.lock, os.O_CREAT | os.O_RDWR)
-            fcntl.flock(fd, fcntl.LOCK_EX)
+            compat.lock(fd)
             try:
                 with unittest.mock.patch.object(rp, "pull") as pull, \
                         unittest.mock.patch.object(rp, "push", return_value=2) as push:

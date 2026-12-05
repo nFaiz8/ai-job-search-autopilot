@@ -6,7 +6,7 @@ import sys
 import time
 
 prompt = sys.argv[sys.argv.index("-p") + 1]
-out = re.search(r"Write your result as JSON to: (\S+)", prompt).group(1)
+out = re.search(r"Write your result as JSON to: (.+)", prompt).group(1).strip()
 mode = os.environ.get("FAKE_CLAUDE_MODE", "ok")
 if mode == "sleep":
     time.sleep(10)

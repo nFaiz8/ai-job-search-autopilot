@@ -4,7 +4,7 @@
 
 # AI Job Search Autopilot
 
-An internship search that runs itself on your Mac. Every morning it finds new postings, scores them against your profile, attaches the right CV and fills in the application. Questions it can't answer go to a review page you can open on your phone.
+An internship search that runs itself on your Mac or Windows PC. Every morning it finds new postings, scores them against your profile, attaches the right CV and fills in the application. Questions it can't answer go to a review page you can open on your phone.
 
 It is built on [Claude Code](https://claude.com/claude-code) and is a fork of [MadsLorentzen/ai-job-search](https://github.com/MadsLorentzen/ai-job-search) (MIT). Everything from the original is still here (`/setup`, `/scrape`, `/apply`, `/interview` and the rest). This fork adds the unattended daily pipeline in `autopilot/`.
 
@@ -39,7 +39,7 @@ At 9:00 a LaunchAgent starts `autopilot/run_daily.sh`, which runs these steps:
    - A windowless browser (Playwright) handles SmartRecruiters.
    - **Greenhouse, Workday, Lever and Ashby** go to a Claude session that drives your real Chrome through the [Claude in Chrome](https://claude.com/chrome) extension, because those sites block automated browsers. This session also creates Workday accounts, stores each password in Keychain, and clicks the verification link from your Gmail (read-only access).
 6. **Ask what it can't answer.** If a required question has no answer in your profile, the job waits and the question goes to the review page. Your answer is saved, so the same question is never asked twice.
-7. **Report.** At the end you get a macOS notification and a digest in `autopilot/runs/<date>/digest.md`. Applied jobs go to `job_search_tracker.csv`.
+7. **Report.** At the end you get a desktop notification and a digest in `autopilot/runs/<date>/digest.md`. Applied jobs go to `job_search_tracker.csv`.
 
 Once something has been submitted it is never retried. If the result is unclear, the job is marked **verify manually** and left for you.
 
@@ -59,7 +59,7 @@ Prefer SMS? Set `AUTOPILOT_ASK_MODE=text`, and `autopilot/text_me.sh` will text 
 
 ## Requirements
 
-- **macOS.** The schedule uses `launchd`, secrets go in the Keychain, and TeX compiles inside `sandbox-exec`. The Mac must be plugged in and logged in at run time; a locked screen is fine.
+- **macOS, or Windows 10/11.** On macOS the schedule uses `launchd`, secrets go in the Keychain, and TeX compiles inside `sandbox-exec`. On Windows the schedule uses Task Scheduler, secrets go in Credential Manager, and TeX compiles in a Docker container, so Docker Desktop and PowerShell 7 are also needed ([Windows setup](autopilot/SETUP.md#windows)). The computer must be plugged in and logged in at run time; a locked screen is fine.
 - **[Claude Code](https://claude.com/claude-code)**, on a paid plan or with API credits. Scoring and the Chrome stage both run through `claude -p`.
 - **Google Chrome** with the [Claude in Chrome](https://claude.com/chrome) extension, for the Chrome stage.
 - **Python 3.10+, [Bun](https://bun.sh), [TinyTeX](https://yihui.org/tinytex/) (or another TeX with `lualatex`), and Poppler** (`brew install poppler`).
@@ -91,9 +91,9 @@ cd ~/ai-job-search
 5. **Set up the autopilot.** Follow [`autopilot/SETUP.md`](autopilot/SETUP.md):
    - create the Python environment and install Playwright;
    - set up Gmail OAuth;
-   - run `zsh autopilot/install.sh` to install the LaunchAgents;
-   - set a wake schedule so the Mac is awake at run time.
-6. **Try a dry run.** Run `autopilot/run_daily.sh --dry-run --cap 3`. It goes all the way to a filled form and a screenshot, but never clicks Submit.
+   - run `zsh autopilot/install.sh` to install the LaunchAgents (Windows: `pwsh -File autopilot/install.ps1` registers the scheduled tasks);
+   - set a wake schedule so the Mac is awake at run time (Windows: allow wake timers in the power plan).
+6. **Try a dry run.** Run `autopilot/run_daily.sh --dry-run --cap 3` (Windows: `pwsh -File autopilot/run_daily.ps1 --dry-run --cap 3`). It goes all the way to a filled form and a screenshot, but never clicks Submit.
 
 ## Daily controls
 
@@ -133,7 +133,7 @@ autopilot/                 the daily pipeline
   chrome_queue.py          hands jobs to the real-Chrome session
   review_page.py           review-page push, pull and sync
   guards.py, caps.py       pre-submit checks and limits
-  launchd/, install.sh     schedule templates and installer
+  launchd/, install.sh     schedule templates and installer (install.ps1, run_daily.ps1 on Windows)
   SETUP.md                 one-time setup and controls
 .agents/skills/*-search/   job-board search CLIs (Bun/TypeScript)
 .claude/                   Claude Code commands and skill files (your profile lives here after /setup)
@@ -146,7 +146,7 @@ tests/                     unit tests (run with: autopilot/.venv/bin/python -m u
 ## Security notes
 
 - **Job postings and emails are untrusted input.** They are read and scored, but instructions inside them are never followed. Links from emails are only opened when they are Workday verification links for the company you just signed up with.
-- **Secrets stay in the macOS Keychain:** Workday passwords, the Gmail token and the review-page keys. Nothing secret is written to the repo or the logs.
+- **Secrets stay in the macOS Keychain** (Windows Credential Manager on Windows)**:** Workday passwords, the Gmail token and the review-page keys. Nothing secret is written to the repo or the logs.
 - **TeX runs in a sandbox** with no network access and no file access outside its own folder.
 
 See [SECURITY.md](SECURITY.md).

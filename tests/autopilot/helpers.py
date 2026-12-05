@@ -26,3 +26,18 @@ def make_root(tmp: Path, tracker_rows: str = "", deny: list | None = None) -> Se
         encoding="utf-8")
     s.autopilot.mkdir(parents=True, exist_ok=True)
     return s
+
+
+def alive(pid: int) -> bool:
+    """True while process pid exists."""
+    import os
+    import subprocess
+    import sys
+    if sys.platform == "win32":
+        out = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True).stdout
+        return str(pid) in out.split()
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    return True

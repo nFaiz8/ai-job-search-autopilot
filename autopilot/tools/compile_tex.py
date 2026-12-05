@@ -5,9 +5,10 @@ r"""Compile one autopilot draft document. The draft stage's ONLY shell access.
 
 Exactly two arguments. The engine and page limit come from the active template (the ACTIVE-TEMPLATE block in
 05-cv-templates.md / 06-cover-letter-templates.md), falling back to the stock lualatex (CV) / xelatex (cover letter).
-The engine always runs with -no-shell-escape and -halt-on-error, in the document's own folder, inside a macOS
-sandbox (sandbox-exec) that allows no network and no file reads under /Users, /Volumes or the temp trees except
-TinyTeX, that one folder and a private output directory. (TeX's \input reads any path - kpathsea's openin_any does
+The engine always runs with -no-shell-escape and -halt-on-error, in the document's own folder, inside a sandbox. On
+macOS that is sandbox-exec, which allows no network and no file reads under /Users, /Volumes or the temp trees except
+TinyTeX, that one folder and a private output directory. Elsewhere (Windows, Linux) it is a TeX Live container with no
+network that sees only that folder (read-only), the output directory and a TeX cache volume. (TeX's \input reads any path - kpathsea's openin_any does
 not stop it - and the PDF is uploaded to a third party, so the sandbox is what keeps other files out of it.)
 Only <name>.pdf is copied next to the source.
 Then the framework checks run with fixed outputs (verify_pdf.py --pages/--contains, text dump under
@@ -49,6 +50,9 @@ KINDS = {
 }
 TIMEOUT = 300
 SANDBOX_EXEC = "/usr/bin/sandbox-exec"
+# Container sandbox for hosts without sandbox-exec. Pull the image once (install.ps1 does); runs never pull.
+TEX_IMAGE = os.environ.get("AUTOPILOT_TEX_IMAGE", "texlive/texlive:TL2025-historic")
+TEX_CACHE_VOLUME = "autopilot-texmf-var"          # font caches, so luaotfload does not rebuild them on every run
 
 
 class Refused(Exception):
@@ -128,13 +132,41 @@ def sandbox_profile(folder: Path, out: Path) -> str:
     ])
 
 
+TEX_FLAGS = ("-no-shell-escape", "-interaction=nonstopmode", "-halt-on-error")
+TEX_ENV = {"openin_any": "p", "openout_any": "p", "shell_escape": "f"}
+
+
+def docker_cmd(docker: str, engine: str, tex: Path, out: Path) -> list:
+    """The engine in a throwaway container: no network, no capabilities, read-only root, and the only host paths it
+    can see are the document's folder (read-only) and the private output directory."""
+    folder, out = tex.parent.resolve(), Path(out).resolve()
+    for p in (folder, out):
+        if "," in str(p):                         # --mount is comma-separated; a comma would split the path
+            raise Refused(f"path contains a comma, cannot mount it: {p}")
+    env = {**TEX_ENV, "HOME": "/tmp", "TEXMFVAR": "/texmf-var"}
+    return [docker, "run", "--rm", "--pull", "never", "--network", "none", "--cap-drop", "ALL",
+            "--security-opt", "no-new-privileges", "--read-only", "--tmpfs", "/tmp", "--pids-limit", "256",
+            "--mount", f"type=bind,source={folder},target=/doc,readonly",
+            "--mount", f"type=bind,source={out},target=/out",
+            "--mount", f"type=volume,source={TEX_CACHE_VOLUME},target=/texmf-var",
+            *(a for k, v in env.items() for a in ("-e", f"{k}={v}")),
+            "-w", "/doc", TEX_IMAGE, engine, *TEX_FLAGS, "-output-directory=/out", tex.name]
+
+
+def sandboxed_cmd(engine: str, tex: Path, out: str) -> tuple:
+    """(argv, env) running the engine in this host's sandbox. Refused when there is none: TeX never runs bare."""
+    if Path(SANDBOX_EXEC).is_file():
+        env = {**os.environ, "PATH": f"{TINYTEX_BIN}:/opt/homebrew/bin:{os.environ.get('PATH', '')}", **TEX_ENV}
+        return [SANDBOX_EXEC, "-p", sandbox_profile(tex.parent, Path(out)), engine_path(engine), *TEX_FLAGS,
+                f"-output-directory={out}", tex.name], env
+    docker = shutil.which("docker")
+    if docker:
+        return docker_cmd(docker, engine, tex, Path(out)), dict(os.environ)
+    raise Refused("no TeX sandbox (sandbox-exec on macOS, Docker elsewhere); refusing to run TeX unsandboxed")
+
+
 def compile_once(engine: str, tex: Path, out: str, run) -> tuple:
-    if not Path(SANDBOX_EXEC).is_file():
-        raise Refused("sandbox-exec not available; refusing to run TeX unsandboxed")
-    env = {**os.environ, "PATH": f"{TINYTEX_BIN}:/opt/homebrew/bin:{os.environ.get('PATH', '')}",
-           "openin_any": "p", "openout_any": "p", "shell_escape": "f"}
-    cmd = [SANDBOX_EXEC, "-p", sandbox_profile(tex.parent, Path(out)), engine_path(engine), "-no-shell-escape",
-           "-interaction=nonstopmode", "-halt-on-error", f"-output-directory={out}", tex.name]
+    cmd, env = sandboxed_cmd(engine, tex, out)
     proc = run(cmd, cwd=str(tex.parent), env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                stderr=subprocess.STDOUT, text=True, errors="replace", timeout=TIMEOUT)
     log = Path(out) / (tex.stem + ".log")
@@ -184,7 +216,7 @@ def no_page_footer(tex: Path) -> bool:
 
 
 def checks(root: Path, kind: str, slug: str, pdf: Path, pages: int, run=subprocess.run) -> int:
-    rel = str(pdf.relative_to(root))
+    rel = pdf.relative_to(root).as_posix()
     verify = [sys.executable, str(root / "tools" / "verify_pdf.py"), rel, "--pages", str(pages),
               "--contains", APPLY_EMAIL] if APPLY_EMAIL else [sys.executable, str(root / "tools" / "verify_pdf.py"), rel,
                                                              "--pages", str(pages)]
@@ -194,7 +226,7 @@ def checks(root: Path, kind: str, slug: str, pdf: Path, pages: int, run=subproce
     if dump is not None:
         txt = dump / f"{kind}.txt"
         txt.unlink(missing_ok=True)
-        verify += ["--dump-text", str(txt.relative_to(root))]
+        verify += ["--dump-text", txt.relative_to(root).as_posix()]
     layout = [sys.executable, str(root / "tools" / "verify_layout.py"), rel]
     worst = 0
     for cmd in (verify, layout):
@@ -211,7 +243,7 @@ def checks(root: Path, kind: str, slug: str, pdf: Path, pages: int, run=subproce
             continue
         worst = max(worst, 1 if proc.returncode else 0)
     if dump is not None:
-        print(f"text layer: {(dump / f'{kind}.txt').relative_to(root)}")
+        print(f"text layer: {(dump / f'{kind}.txt').relative_to(root).as_posix()}")
     return worst
 
 
@@ -229,7 +261,7 @@ def main(argv=None, root: Path = ROOT, run=subprocess.run) -> int:
     except (OSError, subprocess.SubprocessError) as e:
         print(f"refused: {type(e).__name__}: {e}", file=sys.stderr)
         return 2
-    print(f"compiled: {pdf.relative_to(root)} (engine {engine}, page limit {pages})")
+    print(f"compiled: {pdf.relative_to(root).as_posix()} (engine {engine}, page limit {pages})")
     try:
         return checks(root, kind, slug, pdf, pages, run)
     except (OSError, subprocess.SubprocessError) as e:
