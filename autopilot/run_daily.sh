@@ -1,7 +1,7 @@
 #!/bin/zsh
 # launchd entry point for the internship autopilot. Extra args pass through (e.g. --dry-run).
 set -u
-REPO="$HOME/ai-job-search"
+REPO="${0:A:h:h}"   # the checkout this script lives in
 export PATH="$HOME/Library/TinyTeX/bin/universal-darwin:/opt/homebrew/bin:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
 cd "$REPO" || exit 1
 mkdir -p autopilot/logs

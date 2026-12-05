@@ -48,8 +48,10 @@ class TestForkWarningsAtTheDecisionPoint(unittest.TestCase):
         )
 
     def test_readme_quick_start_warns_next_to_the_fork_command(self):
-        body = section(README.read_text(encoding="utf-8"), "### 1. Fork and clone")
-        self.assertIn("gh repo fork", body, "sanity: the fork command lives in this section")
+        text = README.read_text(encoding="utf-8")
+        # Upstream's quick start forks; the public autopilot copy's "## Setup" clones. Either way the warning sits there.
+        body = section(text, "### 1. Fork and clone") or section(text, "## Setup")
+        self.assertRegex(body, r"gh repo fork|git clone", "sanity: the fork/clone command lives in this section")
         self.assert_warns(body, "README")
 
     def test_setup_guide_warns_next_to_the_fork_command(self):
